@@ -150,7 +150,7 @@ class BootstrapData(ModelNormal):
             'sentry_config': ({str: (str, none_type)},),  # noqa: E501
             'has_wan_networks': (bool,),  # noqa: E501
             'task_meta': ({str: (TaskType,)},),  # noqa: E501
-            'scanner_metadata_schema': ([{str: (str, none_type)}],),  # noqa: E501
+            'scanner_metadata_schema': ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}],),  # noqa: E501
             'media_root_permissions': ([MediaRootPermission],),  # noqa: E501
             'user_storage_values': ({str: (str, none_type)},),  # noqa: E501
             'saml_providers': ([SAMLProviderMini],),  # noqa: E501
@@ -248,7 +248,7 @@ class BootstrapData(ModelNormal):
             sentry_config ({str: (str, none_type)}):
             has_wan_networks (bool):
             task_meta ({str: (TaskType,)}):
-            scanner_metadata_schema ([{str: (str, none_type)}]):
+            scanner_metadata_schema ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]):
             media_root_permissions ([MediaRootPermission]):
             user_storage_values ({str: (str, none_type)}):
             saml_providers ([SAMLProviderMini]):
@@ -401,7 +401,7 @@ class BootstrapData(ModelNormal):
             sentry_config ({str: (str, none_type)}):
             has_wan_networks (bool):
             task_meta ({str: (TaskType,)}):
-            scanner_metadata_schema ([{str: (str, none_type)}]):
+            scanner_metadata_schema ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]):
             media_root_permissions ([MediaRootPermission]):
             user_storage_values ({str: (str, none_type)}):
             saml_providers ([SAMLProviderMini]):

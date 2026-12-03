@@ -346,6 +346,55 @@ class MediaLibraryApi(object):
             },
             api_client=api_client
         )
+        self.check_asset_access_endpoint = _Endpoint(
+            settings={
+                'response_type': None,
+                'auth': [
+                    'Bearer'
+                ],
+                'endpoint_path': '/api/2/media/assets/{id}/access',
+                'operation_id': 'check_asset_access',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (int,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.clear_subclip_clipboard_endpoint = _Endpoint(
             settings={
                 'response_type': None,
@@ -3355,6 +3404,8 @@ class MediaLibraryApi(object):
                     'limit',
                     'offset',
                     'uri',
+                    'include_subclips',
+                    'root',
                 ],
                 'required': [
                     'bundle_ids',
@@ -3382,6 +3433,10 @@ class MediaLibraryApi(object):
                         (int,),
                     'uri':
                         (bool,),
+                    'include_subclips':
+                        (bool,),
+                    'root':
+                        (int,),
                 },
                 'attribute_map': {
                     'bundle_ids': 'bundle_ids',
@@ -3389,6 +3444,8 @@ class MediaLibraryApi(object):
                     'limit': 'limit',
                     'offset': 'offset',
                     'uri': 'uri',
+                    'include_subclips': 'include_subclips',
+                    'root': 'root',
                 },
                 'location_map': {
                     'bundle_ids': 'path',
@@ -3396,6 +3453,8 @@ class MediaLibraryApi(object):
                     'limit': 'query',
                     'offset': 'query',
                     'uri': 'query',
+                    'include_subclips': 'query',
+                    'root': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14449,6 +14508,84 @@ class MediaLibraryApi(object):
             change_storage_class_request
         return self.change_storage_class_endpoint.call_with_http_info(**kwargs)
 
+    def check_asset_access(
+        self,
+        id,
+        **kwargs
+    ):
+        """check_asset_access  # noqa: E501
+
+        Check whether the current user can read this asset. Responds with 204 if so and with 403 otherwise, without returning any asset data.  ### Required permissions    * User account permission: `media:access`   * License component: media   * allow_read Media Library permissions   # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.check_asset_access(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (int): A unique integer value identifying this Asset.
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            None
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.check_asset_access_endpoint.call_with_http_info(**kwargs)
+
     def clear_subclip_clipboard(
         self,
         **kwargs
@@ -18962,6 +19099,8 @@ class MediaLibraryApi(object):
             limit (int): Number of results to return per page.. [optional]
             offset (int): The initial index from which to return the results.. [optional]
             uri (bool): [optional]
+            include_subclips (bool): [optional]
+            root (int): Optionally restrict exported subclips to this media root ID.. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -25301,7 +25440,7 @@ class MediaLibraryApi(object):
     ):
         """get_my_resolved_media_root_permissions  # noqa: E501
 
-        List effective media root permissions for the current user with overlapping path entries resolved to the narrowest matching permission.  ### Required permissions    * User account permission: `media:access`   # noqa: E501
+        List effective media root permissions for the current user, one entry per permission path. Each entry is the permission that applies at that path; the client should use the deepest entry matching a file.  ### Required permissions    * User account permission: `media:access`   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

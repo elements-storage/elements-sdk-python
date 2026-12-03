@@ -1136,11 +1136,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_proxy_playback_metadata.py
-test/test_proxy_playback_metadata_source_timecode_start.py
-test/test_proxy_playback_metadata_timing.py
-test/test_proxy_playback_metadata_validation.py
-test/test_proxy_playback_metadata_warning.py
-test/test_proxy_playback_metadata_warning_details.py
-test/test_volume_deletion_impact.py
 tox.ini

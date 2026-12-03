@@ -5,6 +5,7 @@
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**check_auth_ticket**](AuthApi.md#check_auth_ticket) | **POST** `/api/2/auth/ticket/check` | 
+[**confirm_saml_client_auth**](AuthApi.md#confirm_saml_client_auth) | **POST** `/api/2/auth/saml/{id}/sso/confirm` | 
 [**create_api_token**](AuthApi.md#create_api_token) | **POST** `/api/2/api-tokens` | 
 [**create_auth_ticket**](AuthApi.md#create_auth_ticket) | **POST** `/api/2/auth/ticket` | 
 [**create_saml_provider**](AuthApi.md#create_saml_provider) | **POST** `/api/2/auth/saml` | 
@@ -89,6 +90,52 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ElementsUserDetail**](ElementsUserDetail.md)
+
+[[Back to top]](#) [[Back to API list]](../#documentation-for-api-endpoints) [[Back to Model list]](../#documentation-for-models) [[Back to README]](../)
+
+# **confirm_saml_client_auth**
+    def confirm_saml_client_auth(id)
+
+
+
+### Example
+
+
+```python
+import elements_sdk
+from elements_sdk.api import auth_api
+from pprint import pprint
+
+# See configuration.py for a list of all supported configuration parameters.
+configuration = elements_sdk.Configuration(
+    host="https://elements.local:8080",
+    discard_unknown_keys=True,
+)
+
+configuration.client_side_validation = False
+configuration.api_key['Bearer'] = 'Bearer your-api-token-here'
+
+with elements_sdk.ApiClient(configuration) as api_client:
+    api_instance = auth_api.AuthApi(api_client)
+    id = 1 # int | A unique integer value identifying this SAML Provider.
+
+    # example passing only required values which don't have defaults set
+    try:
+        api_instance.confirm_saml_client_auth(id)
+    except elements_sdk.ApiException as e:
+        print("Exception when calling AuthApi->confirm_saml_client_auth: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this SAML Provider. |
+
+### Return type
+
+void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../#documentation-for-api-endpoints) [[Back to Model list]](../#documentation-for-models) [[Back to README]](../)
 

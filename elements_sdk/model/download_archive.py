@@ -69,7 +69,6 @@ class DownloadArchive(ModelNormal):
             'min_length': 1,
         },
         ('path',): {
-            'max_length': 255,
             'min_length': 1,
         },
     }
@@ -98,7 +97,6 @@ class DownloadArchive(ModelNormal):
         lazy_import()
         return {
             'id': (str,),  # noqa: E501
-            'task_info': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'uncompressed_size': (int,),  # noqa: E501
             'size': (int,),  # noqa: E501
             'expires': (str,),  # noqa: E501
@@ -106,6 +104,7 @@ class DownloadArchive(ModelNormal):
             'name': (str,),  # noqa: E501
             'path': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
+            'task_info': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'user': (int, none_type,),  # noqa: E501
         }
 
@@ -116,7 +115,6 @@ class DownloadArchive(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
-        'task_info': 'task_info',  # noqa: E501
         'uncompressed_size': 'uncompressed_size',  # noqa: E501
         'size': 'size',  # noqa: E501
         'expires': 'expires',  # noqa: E501
@@ -124,6 +122,7 @@ class DownloadArchive(ModelNormal):
         'name': 'name',  # noqa: E501
         'path': 'path',  # noqa: E501
         'created_at': 'created_at',  # noqa: E501
+        'task_info': 'task_info',  # noqa: E501
         'user': 'user',  # noqa: E501
     }
 
@@ -132,19 +131,21 @@ class DownloadArchive(ModelNormal):
         'size',  # noqa: E501
         'expires',  # noqa: E501
         'files',  # noqa: E501
+        'path',  # noqa: E501
         'created_at',  # noqa: E501
+        'task_info',  # noqa: E501
+        'user',  # noqa: E501
     }
 
     _composed_schemas = {}
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, task_info, uncompressed_size, size, expires, files, name, path, created_at, user, *args, **xkwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, uncompressed_size, size, expires, files, name, path, created_at, *args, **xkwargs):  # noqa: E501
         """DownloadArchive - a model defined in OpenAPI
 
         Args:
             id (str):
-            task_info (bool, date, datetime, dict, float, int, list, str, none_type):
             uncompressed_size (int):
             size (int):
             expires (str):
@@ -152,7 +153,6 @@ class DownloadArchive(ModelNormal):
             name (str):
             path (str):
             created_at (datetime):
-            user (int, none_type):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -185,6 +185,8 @@ class DownloadArchive(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            task_info (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
+            user (int, none_type): [optional]  # noqa: E501
         """
 
         _check_type = xkwargs.pop('_check_type', True)
@@ -214,7 +216,6 @@ class DownloadArchive(ModelNormal):
 
 
         self.id = id
-        self.task_info = task_info
         self.uncompressed_size = uncompressed_size
         self.size = size
         self.expires = expires
@@ -222,7 +223,6 @@ class DownloadArchive(ModelNormal):
         self.name = name
         self.path = path
         self.created_at = created_at
-        self.user = user
         for var_name, var_value in xkwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -244,16 +244,12 @@ class DownloadArchive(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, task_info, name, path, user, *args, **xkwargs):  # noqa: E501
+    def __init__(self, id, name, *args, **xkwargs):  # noqa: E501
         """DownloadArchive - a model defined in OpenAPI
 
         Args:
             id (str):
-            task_info (bool, date, datetime, dict, float, int, list, str, none_type):
             name (str):
-            path (str):
-            user (int, none_type):
-
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
@@ -285,6 +281,8 @@ class DownloadArchive(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            task_info (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
+            user (int, none_type): [optional]  # noqa: E501
         """
 
         _check_type = xkwargs.pop('_check_type', True)
@@ -312,10 +310,7 @@ class DownloadArchive(ModelNormal):
 
 
         self.id = id
-        self.task_info = task_info
         self.name = name
-        self.path = path
-        self.user = user
         for var_name, var_value in xkwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

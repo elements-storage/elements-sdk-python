@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **sentry_config** | **{str: (str, none_type)}** |  | 
 **has_wan_networks** | **bool** |  | 
 **task_meta** | [**{str: (TaskType,)}**](TaskType.md) |  | 
-**scanner_metadata_schema** | **[{str: (str, none_type)}]** |  | 
+**scanner_metadata_schema** | **[{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]** |  | 
 **media_root_permissions** | [**[MediaRootPermission]**](MediaRootPermission.md) |  | 
 **user_storage_values** | **{str: (str, none_type)}** |  | 
 **saml_providers** | [**[SAMLProviderMini]**](SAMLProviderMini.md) |  | 

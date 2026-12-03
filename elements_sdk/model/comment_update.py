@@ -31,10 +31,8 @@ from elements_sdk.exceptions import ApiAttributeError
 
 def lazy_import():
     from elements_sdk.model.elements_user_mini_reference import ElementsUserMiniReference
-    from elements_sdk.model.elements_user_mini_with_avatar_reference import ElementsUserMiniWithAvatarReference
     from elements_sdk.model.tag_reference import TagReference
     globals()['ElementsUserMiniReference'] = ElementsUserMiniReference
-    globals()['ElementsUserMiniWithAvatarReference'] = ElementsUserMiniWithAvatarReference
     globals()['TagReference'] = TagReference
 
 
@@ -93,14 +91,11 @@ class CommentUpdate(ModelNormal):
         return {
             'asset': (int,),  # noqa: E501
             'assignee': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
-            'user': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'drawing': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'tags': ([TagReference],),  # noqa: E501
             'text': (str,),  # noqa: E501
             'time': (float, none_type,),  # noqa: E501
             'is_cloud': (bool,),  # noqa: E501
-            'resolved': (bool,),  # noqa: E501
-            'resolved_date': (datetime, none_type,),  # noqa: E501
             'root': (int, none_type,),  # noqa: E501
             'parent': (int, none_type,),  # noqa: E501
         }
@@ -113,14 +108,11 @@ class CommentUpdate(ModelNormal):
     attribute_map = {
         'asset': 'asset',  # noqa: E501
         'assignee': 'assignee',  # noqa: E501
-        'user': 'user',  # noqa: E501
         'drawing': 'drawing',  # noqa: E501
         'tags': 'tags',  # noqa: E501
         'text': 'text',  # noqa: E501
         'time': 'time',  # noqa: E501
         'is_cloud': 'is_cloud',  # noqa: E501
-        'resolved': 'resolved',  # noqa: E501
-        'resolved_date': 'resolved_date',  # noqa: E501
         'root': 'root',  # noqa: E501
         'parent': 'parent',  # noqa: E501
     }
@@ -170,14 +162,11 @@ class CommentUpdate(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             assignee (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
-            user (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             drawing ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             tags ([TagReference]): [optional]  # noqa: E501
             text (str): [optional]  # noqa: E501
             time (float, none_type): Timecode position in the media, in seconds, that the comment refers to.. [optional]  # noqa: E501
             is_cloud (bool): [optional]  # noqa: E501
-            resolved (bool): [optional]  # noqa: E501
-            resolved_date (datetime, none_type): [optional]  # noqa: E501
             root (int, none_type): [optional]  # noqa: E501
             parent (int, none_type): [optional]  # noqa: E501
         """
@@ -268,14 +257,11 @@ class CommentUpdate(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             assignee (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
-            user (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             drawing ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             tags ([TagReference]): [optional]  # noqa: E501
             text (str): [optional]  # noqa: E501
             time (float, none_type): Timecode position in the media, in seconds, that the comment refers to.. [optional]  # noqa: E501
             is_cloud (bool): [optional]  # noqa: E501
-            resolved (bool): [optional]  # noqa: E501
-            resolved_date (datetime, none_type): [optional]  # noqa: E501
             root (int, none_type): [optional]  # noqa: E501
             parent (int, none_type): [optional]  # noqa: E501
         """

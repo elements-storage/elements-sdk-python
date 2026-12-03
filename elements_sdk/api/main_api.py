@@ -11379,7 +11379,7 @@ class MainApi(object):
     ):
         """create_workstation  # noqa: E501
 
-        ### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
+        ### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -12836,7 +12836,7 @@ class MainApi(object):
     ):
         """delete_workstation  # noqa: E501
 
-        ### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
+        ### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -14324,7 +14324,7 @@ class MainApi(object):
     ):
         """get_all_workstations  # noqa: E501
 
-        ### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
+        ### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -18245,7 +18245,7 @@ class MainApi(object):
     ):
         """get_workstation  # noqa: E501
 
-        ### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
+        ### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -18641,7 +18641,7 @@ class MainApi(object):
     ):
         """patch_current_workstation  # noqa: E501
 
-        ### Required permissions    * Own workstation or Authenticated user   # noqa: E501
+        ### Required permissions    * Authenticated user   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -19700,7 +19700,7 @@ class MainApi(object):
     ):
         """patch_workstation  # noqa: E501
 
-        ### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
+        ### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -23573,7 +23573,7 @@ class MainApi(object):
     ):
         """update_workstation  # noqa: E501
 
-        ### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
+        ### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write)   # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

@@ -1359,7 +1359,7 @@ Name | Type | Description  | Notes
 
 
 
-### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write) 
+### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write) 
 
 ### Example
 
@@ -2264,7 +2264,7 @@ void (empty response body)
 
 
 
-### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write) 
+### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write) 
 
 ### Example
 
@@ -3347,7 +3347,7 @@ Name | Type | Description  | Notes
 
 
 
-### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write) 
+### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write) 
 
 ### Example
 
@@ -5928,7 +5928,7 @@ void (empty response body)
 
 
 
-### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write) 
+### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write) 
 
 ### Example
 
@@ -6211,7 +6211,7 @@ Name | Type | Description  | Notes
 
 
 
-### Required permissions    * Own workstation or Authenticated user 
+### Required permissions    * Authenticated user 
 
 ### Example
 
@@ -6289,10 +6289,7 @@ with elements_sdk.ApiClient(configuration) as api_client:
     api_instance = main_api.MainApi(api_client)
     id = "id_example" # str | A UUID string identifying this download archive.
     download_archive_partial_update = DownloadArchivePartialUpdate(
-        task_info=None,
         name="name_example",
-        path="path_example",
-        user=1,
     ) # DownloadArchivePartialUpdate | 
 
     # example passing only required values which don't have defaults set
@@ -7040,7 +7037,7 @@ Name | Type | Description  | Notes
 
 
 
-### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write) 
+### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write) 
 
 ### Example
 
@@ -8640,10 +8637,7 @@ with elements_sdk.ApiClient(configuration) as api_client:
     api_instance = main_api.MainApi(api_client)
     id = "id_example" # str | A UUID string identifying this download archive.
     download_archive_update = DownloadArchiveUpdate(
-        task_info=None,
         name="name_example",
-        path="path_example",
-        user=1,
     ) # DownloadArchiveUpdate | 
 
     # example passing only required values which don't have defaults set
@@ -9822,7 +9816,7 @@ void (empty response body)
 
 
 
-### Required permissions    * Authenticated user   * Own workstation or User account permission: `workstations:view` (read) / `workstations:manage` (write) 
+### Required permissions    * User account permission: `workstations:view` (read) / `workstations:manage` (write) 
 
 ### Example
 

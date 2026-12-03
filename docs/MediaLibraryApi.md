@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**bookmark_media_directory**](MediaLibraryApi.md#bookmark_media_directory) | **POST** `/api/2/media/files/{id}/bookmark` | 
 [**browse_storage_restore_request**](MediaLibraryApi.md#browse_storage_restore_request) | **GET** `/api/2/media/storage-restore-requests/{id}/browse` | 
 [**change_storage_class**](MediaLibraryApi.md#change_storage_class) | **POST** `/api/2/media/files/{id}/change-storage-class` | 
+[**check_asset_access**](MediaLibraryApi.md#check_asset_access) | **GET** `/api/2/media/assets/{id}/access` | 
 [**clear_subclip_clipboard**](MediaLibraryApi.md#clear_subclip_clipboard) | **DELETE** `/api/2/media/subclips/clipboard/clear` | 
 [**clear_subtitle_clipboard**](MediaLibraryApi.md#clear_subtitle_clipboard) | **DELETE** `/api/2/media/subtitles/clipboard/clear` | 
 [**combine_assets_into_set**](MediaLibraryApi.md#combine_assets_into_set) | **POST** `/api/2/media/stacks/combine-into-set` | 
@@ -407,6 +408,54 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**TaskInfo**](TaskInfo.md)
+
+[[Back to top]](#) [[Back to API list]](../#documentation-for-api-endpoints) [[Back to Model list]](../#documentation-for-models) [[Back to README]](../)
+
+# **check_asset_access**
+    def check_asset_access(id)
+
+
+
+Check whether the current user can read this asset. Responds with 204 if so and with 403 otherwise, without returning any asset data.  ### Required permissions    * User account permission: `media:access`   * License component: media   * allow_read Media Library permissions 
+
+### Example
+
+
+```python
+import elements_sdk
+from elements_sdk.api import media_library_api
+from pprint import pprint
+
+# See configuration.py for a list of all supported configuration parameters.
+configuration = elements_sdk.Configuration(
+    host="https://elements.local:8080",
+    discard_unknown_keys=True,
+)
+
+configuration.client_side_validation = False
+configuration.api_key['Bearer'] = 'Bearer your-api-token-here'
+
+with elements_sdk.ApiClient(configuration) as api_client:
+    api_instance = media_library_api.MediaLibraryApi(api_client)
+    id = 1 # int | A unique integer value identifying this Asset.
+
+    # example passing only required values which don't have defaults set
+    try:
+        api_instance.check_asset_access(id)
+    except elements_sdk.ApiException as e:
+        print("Exception when calling MediaLibraryApi->check_asset_access: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this Asset. |
+
+### Return type
+
+void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../#documentation-for-api-endpoints) [[Back to Model list]](../#documentation-for-models) [[Back to README]](../)
 
@@ -849,7 +898,6 @@ with elements_sdk.ApiClient(configuration) as api_client:
     api_instance = media_library_api.MediaLibraryApi(api_client)
     comment_update = CommentUpdate(
         assignee=None,
-        user=None,
         drawing={},
         tags=[
             TagReference(
@@ -859,8 +907,6 @@ with elements_sdk.ApiClient(configuration) as api_client:
         text="text_example",
         time=3.14,
         is_cloud=True,
-        resolved=True,
-        resolved_date=dateutil_parser('1970-01-01T00:00:00.00Z'),
         asset=1,
         root=1,
         parent=1,
@@ -4118,6 +4164,8 @@ with elements_sdk.ApiClient(configuration) as api_client:
     limit = 1 # int | Number of results to return per page. (optional)
     offset = 1 # int | The initial index from which to return the results. (optional)
     uri = True # bool |  (optional)
+    include_subclips = True # bool |  (optional)
+    root = 1 # int | Optionally restrict exported subclips to this media root ID. (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -4129,7 +4177,7 @@ with elements_sdk.ApiClient(configuration) as api_client:
     # example passing only required values which don't have defaults set
     # and optional values
     try:
-        api_response = api_instance.editor_export_xml_for_bundle(bundle_ids, ordering=ordering, limit=limit, offset=offset, uri=uri)
+        api_response = api_instance.editor_export_xml_for_bundle(bundle_ids, ordering=ordering, limit=limit, offset=offset, uri=uri, include_subclips=include_subclips, root=root)
         pprint(api_response)
     except elements_sdk.ApiException as e:
         print("Exception when calling MediaLibraryApi->editor_export_xml_for_bundle: %s\n" % e)
@@ -4145,6 +4193,8 @@ Name | Type | Description  | Notes
  **limit** | **int**| Number of results to return per page. | [optional]
  **offset** | **int**| The initial index from which to return the results. | [optional]
  **uri** | **bool**|  | [optional]
+ **include_subclips** | **bool**|  | [optional]
+ **root** | **int**| Optionally restrict exported subclips to this media root ID. | [optional]
 
 ### Return type
 
@@ -8993,7 +9043,7 @@ Name | Type | Description  | Notes
 
 
 
-List effective media root permissions for the current user with overlapping path entries resolved to the narrowest matching permission.  ### Required permissions    * User account permission: `media:access` 
+List effective media root permissions for the current user, one entry per permission path. Each entry is the permission that applies at that path; the client should use the deepest entry matching a file.  ### Required permissions    * User account permission: `media:access` 
 
 ### Example
 
@@ -10386,7 +10436,6 @@ with elements_sdk.ApiClient(configuration) as api_client:
     id = 1 # int | A unique integer value identifying this Comment.
     comment_partial_update = CommentPartialUpdate(
         assignee=None,
-        user=None,
         drawing={},
         tags=[
             TagReference(
@@ -10396,8 +10445,6 @@ with elements_sdk.ApiClient(configuration) as api_client:
         text="text_example",
         time=3.14,
         is_cloud=True,
-        resolved=True,
-        resolved_date=dateutil_parser('1970-01-01T00:00:00.00Z'),
         asset=1,
         root=1,
         parent=1,
@@ -13365,7 +13412,6 @@ with elements_sdk.ApiClient(configuration) as api_client:
     id = 1 # int | A unique integer value identifying this Comment.
     comment_update = CommentUpdate(
         assignee=None,
-        user=None,
         drawing={},
         tags=[
             TagReference(
@@ -13375,8 +13421,6 @@ with elements_sdk.ApiClient(configuration) as api_client:
         text="text_example",
         time=3.14,
         is_cloud=True,
-        resolved=True,
-        resolved_date=dateutil_parser('1970-01-01T00:00:00.00Z'),
         asset=1,
         root=1,
         parent=1,

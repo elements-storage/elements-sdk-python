@@ -2,7 +2,7 @@
 
 - API version: 2
 - Python 2.7 and 3.4+
-- Latest build: 26.11.0
+- Latest build: 26.11.1
 
 ## Installation & Usage
 
@@ -71,6 +71,7 @@ Class | Method | HTTP request | Description
 *AWSApi* | [**patch_aws_account**](docs/AWSApi#patch_aws_account) | **PATCH** `/api/2/aws-accounts/{id}` | 
 *AWSApi* | [**update_aws_account**](docs/AWSApi#update_aws_account) | **PUT** `/api/2/aws-accounts/{id}` | 
 *AuthApi* | [**check_auth_ticket**](docs/AuthApi#check_auth_ticket) | **POST** `/api/2/auth/ticket/check` | 
+*AuthApi* | [**confirm_saml_client_auth**](docs/AuthApi#confirm_saml_client_auth) | **POST** `/api/2/auth/saml/{id}/sso/confirm` | 
 *AuthApi* | [**create_api_token**](docs/AuthApi#create_api_token) | **POST** `/api/2/api-tokens` | 
 *AuthApi* | [**create_auth_ticket**](docs/AuthApi#create_auth_ticket) | **POST** `/api/2/auth/ticket` | 
 *AuthApi* | [**create_saml_provider**](docs/AuthApi#create_saml_provider) | **POST** `/api/2/auth/saml` | 
@@ -374,6 +375,7 @@ Class | Method | HTTP request | Description
 *MediaLibraryApi* | [**bookmark_media_directory**](docs/MediaLibraryApi#bookmark_media_directory) | **POST** `/api/2/media/files/{id}/bookmark` | 
 *MediaLibraryApi* | [**browse_storage_restore_request**](docs/MediaLibraryApi#browse_storage_restore_request) | **GET** `/api/2/media/storage-restore-requests/{id}/browse` | 
 *MediaLibraryApi* | [**change_storage_class**](docs/MediaLibraryApi#change_storage_class) | **POST** `/api/2/media/files/{id}/change-storage-class` | 
+*MediaLibraryApi* | [**check_asset_access**](docs/MediaLibraryApi#check_asset_access) | **GET** `/api/2/media/assets/{id}/access` | 
 *MediaLibraryApi* | [**clear_subclip_clipboard**](docs/MediaLibraryApi#clear_subclip_clipboard) | **DELETE** `/api/2/media/subclips/clipboard/clear` | 
 *MediaLibraryApi* | [**clear_subtitle_clipboard**](docs/MediaLibraryApi#clear_subtitle_clipboard) | **DELETE** `/api/2/media/subtitles/clipboard/clear` | 
 *MediaLibraryApi* | [**combine_assets_into_set**](docs/MediaLibraryApi#combine_assets_into_set) | **POST** `/api/2/media/stacks/combine-into-set` | 
